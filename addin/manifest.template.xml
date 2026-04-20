@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>9f7e4c8b-5a6d-4e20-8d3c-1a2b3c4d5e6f</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Noble</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Noble Trial Balance" />
+  <Description DefaultValue="Pulls trial-balance data from noble-go-server into the active worksheet." />
+  <IconUrl DefaultValue="{{.PublicURL}}/assets/icon-64.png" />
+  <HighResolutionIconUrl DefaultValue="{{.PublicURL}}/assets/icon-128.png" />
+  <SupportUrl DefaultValue="https://github.com/mstoews/noble-addin" />
+
+  <AppDomains>
+    <AppDomain>{{.PublicURL}}</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{.PublicURL}}/taskpane.html" />
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl" />
+          </GetStarted>
+          <FunctionFile resid="Commands.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="NobleGroup">
+                <Label resid="NobleGroup.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16" />
+                  <bt:Image size="32" resid="Icon.32x32" />
+                  <bt:Image size="80" resid="Icon.80x80" />
+                </Icon>
+                <Control xsi:type="Button" id="NobleOpenButton">
+                  <Label resid="OpenButton.Label" />
+                  <Supertip>
+                    <Title resid="OpenButton.Label" />
+                    <Description resid="OpenButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>NobleTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="{{.PublicURL}}/assets/icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="{{.PublicURL}}/assets/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="{{.PublicURL}}/assets/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/mstoews/noble-addin" />
+        <bt:Url id="Commands.Url" DefaultValue="{{.PublicURL}}/commands.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="{{.PublicURL}}/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Noble Trial Balance" />
+        <bt:String id="NobleGroup.Label" DefaultValue="Noble" />
+        <bt:String id="OpenButton.Label" DefaultValue="Open Noble" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the Noble pane to pull trial-balance data into your worksheet." />
+        <bt:String id="OpenButton.Tooltip" DefaultValue="Open the Noble task pane." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

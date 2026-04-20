@@ -1,0 +1,8 @@
+node_modules/
+addin/dist/
+bin/
+server/server
+*.log
+.DS_Store
+.env
+.env.local

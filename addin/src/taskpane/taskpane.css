@@ -1,0 +1,103 @@
+:root {
+  --noble-blue: #0c5499;
+  --noble-blue-dark: #084078;
+  --text: #1a1a1a;
+  --muted: #666;
+  --error: #b3261e;
+  --success: #1a7f37;
+  --border: #d0d0d0;
+  --bg: #fafafa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.boot { padding: 16px; color: var(--muted); }
+
+.app-header {
+  background: var(--noble-blue);
+  color: white;
+  padding: 12px 16px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.screen { padding: 16px; }
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 13px;
+  font-family: inherit;
+  background: white;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--noble-blue);
+  outline-offset: -1px;
+  border-color: var(--noble-blue);
+}
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.actions select { flex: 1; }
+
+button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+button:hover { background: #f0f0f0; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+button.primary {
+  background: var(--noble-blue);
+  color: white;
+  border-color: var(--noble-blue);
+}
+
+button.primary:hover:not(:disabled) { background: var(--noble-blue-dark); }
+
+.status {
+  margin-top: 12px;
+  font-size: 12px;
+  min-height: 16px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.status.error { color: var(--error); }
+.status.success { color: var(--success); }
+.status.info { color: var(--muted); }

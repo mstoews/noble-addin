@@ -1,0 +1,22 @@
+{
+  "name": "noble-addin-frontend",
+  "version": "0.1.0",
+  "description": "Excel task-pane add-in, served by the noble-addin Go server",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.588",
+    "@types/office-runtime": "^1.0.36",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.4",
+    "html-webpack-plugin": "^5.6.6",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.7",
+    "typescript": "^5.9.3",
+    "webpack": "^5.106.2",
+    "webpack-cli": "^7.0.2"
+  }
+}

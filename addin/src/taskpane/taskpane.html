@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Noble Trial Balance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <main id="app" hidden>
+    <header class="app-header">
+      <h1>Noble Trial Balance</h1>
+    </header>
+
+    <section class="screen">
+      <div class="actions">
+        <button id="btn-ping" class="primary">Ping server</button>
+      </div>
+      <div id="ping-status" class="status" role="status"></div>
+
+      <label for="select-company">Company</label>
+      <div class="actions">
+        <select id="select-company"></select>
+        <button id="btn-load-companies">Load</button>
+      </div>
+
+      <label for="select-cy">Current period (CY)</label>
+      <select id="select-cy"></select>
+
+      <label for="select-py">Prior period (PY)</label>
+      <select id="select-py"></select>
+
+      <div class="actions">
+        <button id="btn-refresh" class="primary" disabled>Refresh worksheet</button>
+      </div>
+
+      <div id="main-status" class="status" role="status"></div>
+    </section>
+  </main>
+
+  <div id="boot-status" class="boot">Loading Noble add-in&hellip;</div>
+</body>
+</html>
